@@ -21,6 +21,9 @@
 const long  VEL_MAX = 200;   // steps/second
 const float ACC_MAX = 20;     // Max change in speed
 
+//Buttons debounce time
+const unsigned long DEBOUNCE_TIME = 30; // ms
+
 //Control structure
 struct Control{
     int dir;

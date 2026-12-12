@@ -1,5 +1,4 @@
 #include "src/includes/button.h"
-
 Control res = {0,0};
 
 void setup() {
@@ -10,5 +9,8 @@ void setup() {
 void loop() {
 
   res = Button_Update();
-  Serial.println("%d, %d", res.dir, res.height);
+  Serial.print(res.dir);
+  Serial.print(", ");
+  Serial.println(res.height);
+
 }

@@ -7,19 +7,37 @@ void Init_Buttons(){
     pinMode(BTN_R_PIN,    INPUT);
 }
 
-Control Button_Update(){
-    Control res = {0,0};
+static Debouncer btnR;
+static Debouncer btnL;
+static Debouncer btnUp;
+static Debouncer btnDown;
 
-    // Read buttons
-    bool right = digitalRead(BTN_R_PIN);
-    bool left  = digitalRead(BTN_L_PIN);
-    bool up    = digitalRead(BTN_UP_PIN);
-    bool down  = digitalRead(BTN_DOWN_PIN);
+Control Button_Update() {
+    Control res = {0, 0};
 
-    // Calculate movement directions
+    bool right = Debounce(BTN_R_PIN, btnR);
+    bool left  = Debounce(BTN_L_PIN, btnL);
+    bool up    = Debounce(BTN_UP_PIN, btnUp);
+    bool down  = Debounce(BTN_DOWN_PIN, btnDown);
+
     res.dir    = right - left;
     res.height = up - down;
 
     return res;
 }
 
+bool Debounce(int pin, Debouncer &btn) {
+    bool reading = digitalRead(pin);
+    unsigned long now = millis();
+
+    if (reading != btn.lastRead) {
+        btn.lastChange = now;
+        btn.lastRead = reading;
+    }
+
+    if (now - btn.lastChange >= DEBOUNCE_TIME) {
+        btn.state = reading;
+    }
+
+    return btn.state;
+}
