@@ -1,5 +1,11 @@
-#include "stepper.h"
+#include "includes/stepper.h"
 
+//Initialization
+void Init_Stepper(){
+    pinMode(EN_PIN, OUTPUT);
+    digitalWrite(EN_PIN, LOW);      // habilita el driver (activo en LOW)
+    motor.setMaxSpeed(VEL_MAX);
+}
 /* 
    dir = 1  ---> stepper rotates clockwise
    dir = -1 ---> stepper rotates anticlockwise

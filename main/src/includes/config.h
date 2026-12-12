@@ -1,6 +1,6 @@
 #pragma once
 
-#include <stdint.h>
+#include <Arduino.h>
 
 //Necessary libraries
 #include "src/libraries/AccelStepper/src/AccelStepper.h"

@@ -6,6 +6,9 @@ AccelStepper motor(AccelStepper::DRIVER, STEP_PIN, DIR_PIN);
 
 float CurSpeed = 0;
 
+//Initialization
+void Init_Stepper();
+
 /* 
    dir = 1  ---> stepper rotates clockwise
    dir = -1 ---> stepper rotates anticlockwise
