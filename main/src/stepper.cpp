@@ -11,22 +11,22 @@ void Init_Stepper(){
    dir = -1 ---> stepper rotates anticlockwise
    dir = 0  ---> stepper stops
 */
-void setDir(int dir){
+void setDir_Stepper(int dir){
   
-    float objetcive = 0.0f;
+    float objective = 0.0f;
 
     if      (dir == 1)  objective = VEL_MAX;
     else if (dir == -1) objective = -VEL_MAX;
 
     // Smooth speed transition
-    if      (CurSpeed < objective) CurSpeed = min(velActual + ACC_MAX, objective);
-    else if (CurSpeed > objective) CurSpeed = max(velActual - ACC_MAX, objective);
+    if      (CurSpeed < objective) CurSpeed = min(CurSpeed + ACC_MAX, objective);
+    else if (CurSpeed > objective) CurSpeed = max(CurSpeed - ACC_MAX, objective);
 
     motor.setSpeed(CurSpeed);
 }
 
 //Stepper moves to the direction "dir"
-void MoveN(int dir){
-    setDir(dir);
+void MoveN_Stepper(int dir){
+    setDir_Stepper(dir);
     motor.runSpeed();   // da un paso si toca
 }
