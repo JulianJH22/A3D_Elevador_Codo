@@ -11,7 +11,19 @@
 #define DIR_PIN  4
 #define EN_PIN   5
 
+//Buttons
+#define BTN_UP_PIN    7
+#define BTN_DOWN_PIN  8
+#define BTN_L_PIN     9
+#define BTN_R_PIN     10
+
 //Stepper constants
 const long  VEL_MAX = 200;   // steps/second
 const float ACC_MAX = 20;     // Max change in speed
+
+//Control structure
+struct Control{
+    int dir;
+    int height;
+};
 
