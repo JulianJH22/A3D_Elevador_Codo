@@ -30,3 +30,10 @@ struct Control{
     int height;
 };
 
+//Elevador motor (H-bridge)
+#define PIN_ENA  6
+#define PIN_IN1  12
+#define PIN_IN2  2
+
+//Elevador motor constants
+const int VEL_MOTOR = 150;   // 0 a 255
