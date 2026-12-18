@@ -22,5 +22,5 @@ void loop() {
   }
 
   MoveN_Stepper(senal.dir);   // da un paso si toca
-  motor(senal.height);
+  MoveN_motor(senal.height);
 }

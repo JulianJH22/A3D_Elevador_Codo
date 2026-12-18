@@ -9,6 +9,6 @@
 
 
 void iniciarMotor();
-void motor(int senal);   // 1 = sube, -1 = baja, 0 = parado
+void MoveN_motor(int senal);   // 1 = sube, -1 = baja, 0 = parado
 
 #endif

@@ -7,10 +7,9 @@ void iniciarMotor() {
   pinMode(PIN_ENA, OUTPUT);
   pinMode(PIN_IN1, OUTPUT);
   pinMode(PIN_IN2, OUTPUT);
-  motor(0);
 }
 
-void motor(int senal) {
+void MoveN_motor(int senal) {
   if (senal == 1) {
     digitalWrite(PIN_IN1, HIGH);
     digitalWrite(PIN_IN2, LOW);
