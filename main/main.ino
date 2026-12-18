@@ -1,16 +1,22 @@
-#include "src/includes/button.h"
-Control res = {0,0};
+#include "src/includes/motores.h"
+
+unsigned long ultimaLectura = 0;
+
+int dir = 0;
 
 void setup() {
-  Init_Buttons();
-  Serial.begin(9600);
+ iniciarMotor();
 }
 
 void loop() {
 
-  res = Button_Update();
-  Serial.print(res.dir);
-  Serial.print(", ");
-  Serial.println(res.height);
+if (millis() - ultimaLectura >= 2000) {
+    ultimaLectura = millis();
+    if (dir == 1) dir = 0;
+    else if (dir == 0) dir = -1;
+    else if (dir == -1) dir = 1;
+}
+
+  MoveN_Stepper(dir);   // da un paso si toca
 
 }
