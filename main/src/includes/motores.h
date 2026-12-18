@@ -1,5 +1,6 @@
 // motores.h
 // prototipos de las funciones del motor
+#pragma once
 
 #ifndef MOTORES_H
 #define MOTORES_H

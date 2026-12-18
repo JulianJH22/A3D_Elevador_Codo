@@ -1,22 +1,26 @@
 #include "src/includes/motores.h"
+#include "src/includes/button.h"
+#include "src/includes/stepper.h"
 
 unsigned long ultimaLectura = 0;
 
-int dir = 0;
+Control senal;
+
 
 void setup() {
- iniciarMotor();
+  Init_Stepper();
+  iniciarMotor();
+  Init_Buttons();
 }
 
 void loop() {
 
-if (millis() - ultimaLectura >= 2000) {
+  if (millis() - ultimaLectura >= 20) {
     ultimaLectura = millis();
-    if (dir == 1) dir = 0;
-    else if (dir == 0) dir = -1;
-    else if (dir == -1) dir = 1;
-}
 
-  motor(dir);   // da un paso si toca
+    senal = Button_Update();
+  }
 
+  MoveN_Stepper(senal.dir);   // da un paso si toca
+  motor(senal.height);
 }
