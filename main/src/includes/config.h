@@ -36,4 +36,4 @@ struct Control{
 #define PIN_IN2  2
 
 //Elevador motor constants
-const int VEL_MOTOR = 150;   // 0 a 255
+const int VEL_MOTOR = 255;   // 0 a 255

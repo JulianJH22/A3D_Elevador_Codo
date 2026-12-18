@@ -1,8 +1,7 @@
 // motores.cpp
 // funciones del motor de elevacion
 
-#include "../includes/config.h"
-#include "../includes/motores.h"
+#include "includes/motores.h"
 
 void iniciarMotor() {
   pinMode(PIN_ENA, OUTPUT);

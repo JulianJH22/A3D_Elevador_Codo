@@ -17,6 +17,6 @@ if (millis() - ultimaLectura >= 2000) {
     else if (dir == -1) dir = 1;
 }
 
-  MoveN_Stepper(dir);   // da un paso si toca
+  motor(dir);   // da un paso si toca
 
 }
